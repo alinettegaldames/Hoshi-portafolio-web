@@ -6,8 +6,11 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.class
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // Aparición suave de elementos
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js-reveal');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
 
 // Cerrar menú con Escape
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded',false)}});
@@ -16,5 +19,9 @@ const fb=document.querySelectorAll('.filters .btn'),arts=document.querySelectorA
 fb.forEach(b=>b.addEventListener('click',()=>{
   fb.forEach(x=>x.classList.toggle('on',x===b));
   arts.forEach(a=>a.classList.toggle('hide',b.dataset.f!=='all'&&!a.dataset.cat.split(' ').includes(b.dataset.f)));
+}));
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+  const target=document.getElementById(link.getAttribute('href').slice(1));
+  if(target && target.closest('article.hide')) fb[0].click();
 }));
 
