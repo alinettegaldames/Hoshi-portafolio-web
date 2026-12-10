@@ -57,7 +57,7 @@ p+p{margin-top:1rem}
 
 /* P1 Cáncer: sereno, imagen enorme */
 .p1{background:var(--papel);padding:6rem var(--pad);display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:clamp(2.5rem,5vw,5rem);align-items:start;margin-top:3rem}
-.p1-txt{position:sticky;top:6rem;min-width:0}
+.p1-txt{position:relative;min-width:0}
 .p1 h2{font-size:clamp(2.5rem,5vw,4.5rem);margin:.5rem 0 1.5rem;color:var(--negro);overflow-wrap:anywhere}
 .p1-txt p{max-width:42ch}
 .p1-img{min-width:0}
