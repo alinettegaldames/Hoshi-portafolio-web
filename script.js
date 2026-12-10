@@ -1,7 +1,8 @@
 // Menú móvil
 const nav=document.querySelector('.nav'),btn=document.querySelector('.burger'),menu=nav.querySelector('nav');
-btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded',false)}));
+const setMenuOpen=open=>{if(open) menu.scrollTop=0;menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')};
+btn.addEventListener('click',()=>setMenuOpen(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
 // Fondo de la barra al hacer scroll
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -13,7 +14,7 @@ if('IntersectionObserver' in window){
 }
 
 // Cerrar menú con Escape
-addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded',false)}});
+addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('open')){setMenuOpen(false);btn.focus()}});
 // Filtro de proyectos por categoría
 const fb=document.querySelectorAll('.filters .btn'),arts=document.querySelectorAll('article[data-cat]');
 fb.forEach(b=>b.addEventListener('click',()=>{
